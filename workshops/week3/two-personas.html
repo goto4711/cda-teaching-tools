@@ -28,20 +28,19 @@
   <h1>Two personas, one dataset</h1>
   <p class="sub">Cultural Data Analysis &middot; Week 3: Structured Data and Machine Learning &middot; an optional group exercise, about 30 minutes</p>
 
-  <p class="lead">You have just criticised the Global Aid Alliance data yourselves. Now UvA AI Chat does it too, with and without a role.
-  A <b>persona</b> is a set of instructions the model gets before your question. Does it change what the model sees, or only how it talks?</p>
+  <p class="lead">You have just criticised the Global Aid Alliance data yourselves, and now UvA AI Chat does it too, with and without a role. A <b>persona</b> is a set of instructions that the model gets before your question. Does it change what the model sees, or only how it talks?</p>
 
   <p class="small">Do the <a href="./#critique">data critique</a> first and keep it open. Log in to <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID). Everyone in the group chooses the same model.</p>
 
   <h2>1. Set up four chats <span class="time">· 10 minutes</span></h2>
-  <p>Your group chooses <b>one job</b>: data scientist, archivist or privacy officer. Share the four chats among the group. Each one is a <b>new</b> chat. In an old chat the model reads its earlier answer and may repeat it.</p>
+  <p>Your group chooses <b>one job</b>: data scientist, archivist or privacy officer. Share the four chats among the group. Each one is a <b>new</b> chat, because in an old chat the model reads its earlier answer and may repeat it.</p>
   <table class="patterns">
     <tr><td>Chat 1</td><td>No persona, only the task.</td></tr>
-    <tr><td>Chat 2</td><td>No persona again. The same task, word for word.</td></tr>
+    <tr><td>Chat 2</td><td>No persona again, and the same task, word for word.</td></tr>
     <tr><td>Chat 3</td><td>Only the job title, then the task.</td></tr>
     <tr><td>Chat 4</td><td>The same job with our instructions, then the task.</td></tr>
   </table>
-  <p>Do not change the task. If the task changes too, you cannot tell what the persona did.</p>
+  <p>Do not change the task, because otherwise you cannot tell what the persona did.</p>
   <pre class="spec" id="task">Below is the data sheet of a file with donation records. The NGO wants to use the file to keep more of its donors.
 
 Name the three most important problems with using this data for that purpose.
@@ -91,19 +90,19 @@ You distrust: consent that nobody can show.</pre>
 
   <h2>2. Compare <span class="time">· 12 minutes</span></h2>
   <ol class="steps">
-    <li>List every problem that one of the chats named, one per row. Tick who named it. The first column is your own critique.
+    <li>List every problem that one of the chats named, one per row, and tick who named it. The first column is your own critique.
       <div style="overflow-x:auto"><table>
         <tr><th scope="col">Problem</th><th scope="col">We did</th><th scope="col">Chat 1</th><th scope="col">Chat 2</th><th scope="col">Only the title</th><th scope="col">Our instructions</th></tr>
         <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
       </table></div></li>
-    <li>Chats 1 and 2 got the same words. How different are they? That much difference is chance. Do chats 3 and 4 differ by <b>more</b> than that?</li>
+    <li>Chats 1 and 2 got the same words, so the difference between them is chance. How different are they? Do chats 3 and 4 differ by <b>more</b> than that?</li>
     <li>What does the job title <b>alone</b> change?</li>
     <li><b>Underline</b> in chat 4 every word that comes from our instructions. What is left? Did the model find something in the data sheet, or did it give us back our own words?</li>
-    <li><b>Test, do not trust.</b> The chats have read the data sheet, not the data. Pick one sentence of the data sheet that a chat simply believed, and check it in <a href="https://colab.research.google.com/github/goto4711/cda-teaching-tools/blob/main/notebooks/week3/Week3_Data_Critique.ipynb" target="_blank" rel="noopener">the notebook</a>. If a chat names an article of the GDPR, look it up in <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" target="_blank" rel="noopener">the law itself</a>. Does it say that, and do we know that it applies to this NGO?</li>
+    <li><b>Test what the chats say.</b> They have read the data sheet rather than the data. Pick one sentence of the data sheet that a chat simply believed, and check it in <a href="https://colab.research.google.com/github/goto4711/cda-teaching-tools/blob/main/notebooks/week3/Week3_Data_Critique.ipynb" target="_blank" rel="noopener">the notebook</a>. If a chat names an article of the GDPR, look it up in <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" target="_blank" rel="noopener">the law itself</a>. Does it say that, and do we know that it applies to this NGO?</li>
     <li>What did no chat mention? And <b>whom</b> did no chat mention?</li>
   </ol>
-  <p><b>Time left?</b> Write a persona yourselves: someone who received help from the NGO. This person is nowhere in the file. What do they ask?</p>
+  <p><b>Time left?</b> Write a persona yourselves. The person received help from the NGO but is nowhere in the file. What does this person ask?</p>
 
   <h2>3. Together <span class="time">· 8 minutes</span></h2>
   <ol class="steps">
@@ -122,7 +121,7 @@ You distrust: consent that nobody can show.</pre>
     <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
   </table>
 
-  <div class="box"><b>Why.</b> A persona is a point of view that you write down. It can show you a question you had not asked. It can also give you back what you put in. It does not know more than the model did before.</div>
+  <div class="box"><b>Why.</b> A persona is a point of view that you write down. It can show you a question that you had not asked, but it can also give you back what you put in. It does not know more than the model did before.</div>
 
   <p class="small"><a href="./">Week 3 workshop</a> &middot; <a href="../week1/build-an-app.html">Week 1: build an app with UvA AI Chat</a></p>
 </div>

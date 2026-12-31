@@ -36,12 +36,12 @@
   <h1>Be the agent</h1>
   <p class="sub">Cultural Data Analysis &middot; Week 1: Python &middot; an optional group exercise, about 25 minutes &middot; Brief, Follow</p>
 
-  <p class="lead">A chatbot answers. An <b>agent</b> also acts. It chooses a tool, reads what comes back and chooses again. Today your group is the agent, on paper. Then you read the same agent in this week’s Python.</p>
+  <p class="lead">A chatbot answers, but an <b>agent</b> also acts. It chooses a tool, reads what comes back and chooses again. Today your group is the agent, on paper, and afterwards you read the same agent in this week’s Python.</p>
   <p class="small">You need groups of three or four, pen and paper, and one screen that the model cannot see.</p>
 
   <h2>1. Take a role <span class="time">· 3 minutes</span></h2>
   <div class="cards">
-    <div class="card"><h3>The model</h3><p>You get the question. You <b>never see the table</b>, so close this page once you have read the cards.</p><p>At each step you write one line, either</p><ul><li>the name of a tool and one input, or</li><li><code>answer</code> and your final answer.</li></ul><p>After an error you may try something else. It counts as a step.</p></div>
+    <div class="card"><h3>The model</h3><p>You get the question, but you <b>never see the table</b>, so close this page once you have read the cards.</p><p>At each step you write one line, either</p><ul><li>the name of a tool and one input, or</li><li><code>answer</code> and your final answer.</li></ul><p>After an error you may try something else. It counts as a step.</p></div>
     <div class="card"><h3>The tools</h3><p>One person plays both tools. Only you see the table. You do <b>exactly</b> what the card of the tool says, and no more.</p><p>If a tool does not exist, write <code>error: no such tool</code>. If a year is not in the table, write <code>error: no such year</code>. Do not help.</p></div>
     <div class="card"><h3>The loop</h3><p>You carry the lines between the model and the tools. Read each line aloud, word for word, and count the steps.</p><p>After <b>eight steps</b> you stop, with or without an answer.</p></div>
     <div class="card"><h3>The observer</h3><p>You write down every step: what the model asked for, what came back, and what the model could not know.</p><p>With three people, the loop is also the observer.</p></div>
@@ -50,8 +50,8 @@
   <h3>The two tools</h3>
   <p>Everybody may read these cards.</p>
   <div class="cards">
-    <div class="card"><h3><code>list_speeches</code></h3><p>Input: a year.</p><p>Gives back all years in the table from this year on. Nothing else.</p></div>
-    <div class="card"><h3><code>count_war</code></h3><p>Input: a year.</p><p>Gives back how often the word “war” is said in the speech of that year. Nothing else.</p></div>
+    <div class="card"><h3><code>list_speeches</code></h3><p>Input: a year.</p><p>Gives back all years in the table from this year on, and nothing else.</p></div>
+    <div class="card"><h3><code>count_war</code></h3><p>Input: a year.</p><p>Gives back how often the word “war” is said in the speech of that year, and nothing else.</p></div>
   </div>
   <details>
     <summary>The table, only for the tools</summary>
@@ -88,7 +88,7 @@ tools:  error: no such year</pre>
     <tr><td>The tools</td><td>two functions, and a dictionary that finds a function by its name</td></tr>
     <tr><td>The loop</td><td>a <code>for</code> loop with eight steps</td></tr>
     <tr><td>Stop or go on</td><td>an <code>if</code>, and <code>break</code> to leave the loop early</td></tr>
-    <tr><td>The model</td><td>a list of replies. We wrote them, so that you can see the whole run. In a real agent a language model writes each reply after it has read all messages so far.</td></tr>
+    <tr><td>The model</td><td>a list of replies, which we wrote so that you can see the whole run. In a real agent, however, a language model writes each reply after it has read all messages so far.</td></tr>
   </table>
   <details>
     <summary>The program, for after the game</summary>
@@ -160,7 +160,7 @@ for step in range(8):
     <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
   </table>
 
-  <div class="box"><b>Why.</b> An agent knows only what its tools give back. If something is missing, it answers without it and does not tell you. So we read the steps and not only the answer.</div>
+  <div class="box"><b>Why.</b> An agent knows only what its tools give back. If something is missing, it answers without it and does not tell you. This is why we read the steps and not only the answer.</div>
 
   <p class="small"><a href="./">Week 1 workshop</a> &middot; <a href="../../ai-skills/">Working with AI agents: all exercises</a></p>
 </div>
