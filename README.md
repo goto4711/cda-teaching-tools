@@ -13,6 +13,7 @@ assets/guide.css            style for the guide pages
 
 code-along/week0/ week1/ week3/ week4/   code-along exercises
 workshops/week1/ week3/ week4/   student instructions for the workshops (Week 3: the full data critique)
+ai-skills/                       optional exercises on working with AI agents, Weeks 0, 1, 3 and 4 (overview page)
 notebooks/week1/ week3/ week4/   student lecture and workshop notebooks, opened in Colab
 code-along/week1/spectrum.html     Computer Programming Spectrum with agentic overlay
 code-along/week0/stable-diffusion-demo.ipynb   Stable Diffusion demo for Colab (T4 GPU), opened from step 4

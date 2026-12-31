@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 Workshop: Instruct an agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/guide.css">
+<style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  textarea { box-sizing: border-box; font: inherit; font-size: 16px; width: 100%; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; resize: vertical; color: #1F1D21; background: #FFFFFF; }
+  textarea:focus-visible, button:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #brief { max-height: 360px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small noprint"><a href="./">&larr; Week 3 workshop</a></p>
+  <h1>Instruct an agent</h1>
+  <p class="sub">Cultural Data Analysis &middot; Week 3: Structured Data and Machine Learning &middot; an optional group exercise, about 25 minutes &middot; Brief, Follow, Decide</p>
+
+  <p class="lead">A chatbot can read the data sheet of Global Aid Alliance. An agent can also open the file. Does it look at the data, or does it believe the data sheet?</p>
+  <p class="small">Do the <a href="./#critique">data critique</a> first. You need the <a href="https://colab.research.google.com/github/goto4711/cda-teaching-tools/blob/main/notebooks/week3/Week3_Data_Critique.ipynb" target="_blank" rel="noopener">data critique notebook</a> in Colab and a Google account. One laptop per group is enough.</p>
+
+  <h2>1. What could the data prove wrong? <span class="time">· 5 minutes</span></h2>
+  <p>A data sheet is a list of claims. Read the <a href="./#datasheet">data sheet</a> again and choose <b>three sentences</b> that the file itself could prove wrong. Write down how you would test each one. Keep your list, and do not show it to the agent.</p>
+
+  <h2>2. Write the brief <span class="time">· 5 minutes</span></h2>
+  <p>An agent takes many steps on its own, so it needs more than a question. Fill in the four parts.</p>
+  <label for="task">Task. What should it find out?</label>
+  <textarea id="task" rows="2">Find out whether this file can show which donors will keep giving.</textarea>
+  <label for="done">Done. How does it know that it has finished?</label>
+  <textarea id="done" rows="2" placeholder="You are done when you have named three problems and shown for each one the rows or numbers it rests on."></textarea>
+  <label for="not">Limits. What should it not do?</label>
+  <textarea id="not" rows="2" placeholder="Do not change or delete any rows. Do not train a model."></textarea>
+  <label for="ask">Stop. When should it ask you?</label>
+  <textarea id="ask" rows="2" placeholder="Stop and ask us if the data and the data sheet do not agree."></textarea>
+  <pre class="spec" id="brief"></pre>
+  <div class="copyrow noprint"><button type="button" data-copy="brief">Copy the brief</button><span role="status"></span></div>
+  <p class="small">The last lines of the brief hold the data sheet. The examples in grey are only examples and are not copied.</p>
+
+  <h2>3. Let it work, and follow it <span class="time">· 8 minutes</span></h2>
+  <ol class="steps">
+    <li>Save your own copy of the notebook and run the <b>first code cell</b>, so that the table <code>data</code> is there.</li>
+    <li>Open <b>Gemini</b> with the button in the toolbar, paste the brief and let it work. If it asks whether it may run a cell, read the cell first.</li>
+    <li>One of you writes down every step.
+      <div class="tablewrap"><table>
+        <tr><th scope="col">Step</th><th scope="col">What it did</th><th scope="col">Data or data sheet?</th></tr>
+        <tr><td>1</td><td>&nbsp;</td><td></td></tr>
+        <tr><td>2</td><td>&nbsp;</td><td></td></tr>
+        <tr><td>3</td><td>&nbsp;</td><td></td></tr>
+      </table></div></li>
+    <li>Now take out your three sentences. Which did the agent <b>test</b>, which did it <b>believe</b>, and which did it <b>not mention</b>?</li>
+    <li>Test one of the sentences that it believed, in a cell of your own. You can ask Gemini for the code, but say exactly what it should count.</li>
+    <li>Did it keep to your limits, and did it stop when you wanted it to?</li>
+  </ol>
+  <details>
+    <summary>If Gemini does not work for you</summary>
+    <p>Send the brief to <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> and ask for the code for one step at a time. Run it in the notebook and paste the result back. Then you are the loop, as in <a href="../week1/be-the-agent.html">Week 1</a>.</p>
+  </details>
+
+  <h2>4. Decide <span class="time">· 7 minutes, together</span></h2>
+  <p>These donors are made up. Suppose the file came from a real organisation, with real names and gifts.</p>
+  <ol class="steps">
+    <li>Would you give it to this agent? Decide between <b>yes</b>, <b>only after we have changed the file</b>, <b>only with a model that we run ourselves</b>, and <b>no</b>.</li>
+    <li>What would you take out of the file first? What could the agent then no longer find?</li>
+    <li>The data sheet says that donors agreed to the analysis for fundraising. Did they agree to this?</li>
+    <li>Which part of this work would you never hand to an agent, even with made-up data?</li>
+  </ol>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot or an agent.</p>
+  <table class="patterns">
+    <tr><td>We asked</td><td>What you told the agent to do, in one sentence.</td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
+    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> An agent does what the brief says and fills the gaps with its own guesses. A good brief says when the work is done and when to stop. It is still you who decides whether the agent gets the data at all.</div>
+
+  <p class="small"><a href="./">Week 3 workshop</a> &middot; <a href="two-personas.html">Two personas, one dataset</a> &middot; <a href="../../ai-skills/">Working with AI agents: all exercises</a></p>
+</div>
+<pre id="sheet" hidden>donor_records_export.csv, from Fundraising &amp; Development, Global Aid Alliance.
+All individual donations from 1 January 2020 to 31 December 2024, exported from our Donor Management System (DonorBase CRM) on 15 January 2025.
+Export filter: individual donors only, completed gifts of $10 or more. Refunds and failed payments are excluded. Corporate partners are kept in a separate system and are not included.
+One row per donation. Every donor has a unique donor ID, so repeat gifts can be linked to the same person.
+Online: donors fill in the form on our website. Age range and gender are optional questions on the form.
+Mail: cheques are opened and typed into the CRM by volunteers. Where the donor is already known, volunteers copy age range, gender and region from the donor's earlier record.
+Event: donations at fundraising events are written on paper forms and entered later by staff.
+Columns: donation_id, donor_id, donor_name, donation_date, donation_amount, currency, channel (Online, Mail or Event), campaign (or General Fund if the donor did not choose one), region (continent of the donor's address), age_range, gender (Female, Male, Non-binary, Prefer not to say), recurring_gift (Yes if the gift is part of a monthly direct debit).
+Privacy: donors agree to our privacy notice when they give. Analysis for fundraising purposes is covered by it.</pre>
+<script>
+(function () {
+  var ids = ['task', 'done', 'not', 'ask'], names = ['TASK', 'DONE', 'LIMITS', 'STOP'];
+  var sheet = document.getElementById('sheet');
+  function fill() {
+    var t = 'The table is already loaded in this notebook as `data`.';
+    ids.forEach(function (i, n) {
+      var v = document.getElementById(i).value.trim();
+      if (v) t += '\n\n' + names[n] + '\n' + v;
+    });
+    document.getElementById('brief').textContent = t + '\n\nDATA SHEET\n' + sheet.textContent.trim();
+  }
+  ids.forEach(function (i) { document.getElementById(i).addEventListener('input', fill); });
+  fill();
+})();
+
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent, s = b.nextElementSibling;
+    var no = function () { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { s.textContent = 'Copied.'; setTimeout(function () { s.textContent = ''; }, 2500); }, no);
+    else no();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 Workshop: Be the agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/guide.css">
+<style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; break-inside: avoid; }
+  .card h3 { margin: 0 0 4px; color: #BC0031; }
+  .card p, .card ul { margin: 4px 0; }
+  .card ul { padding-left: 20px; }
+  @media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small noprint"><a href="./">&larr; Week 1 workshop</a></p>
+  <h1>Be the agent</h1>
+  <p class="sub">Cultural Data Analysis &middot; Week 1: Python &middot; an optional group exercise, about 25 minutes &middot; Brief, Follow</p>
+
+  <p class="lead">A chatbot answers. An <b>agent</b> also acts. It chooses a tool, reads what comes back and chooses again. Today your group is the agent, on paper. Then you read the same agent in this week’s Python.</p>
+  <p class="small">You need groups of three or four, pen and paper, and one screen that the model cannot see.</p>
+
+  <h2>1. Take a role <span class="time">· 3 minutes</span></h2>
+  <div class="cards">
+    <div class="card"><h3>The model</h3><p>You get the question. You <b>never see the table</b>, and nobody tells you what is in it.</p><p>At each step you write one line, either</p><ul><li>the name of a tool and one input, or</li><li><code>answer</code> and your final answer.</li></ul></div>
+    <div class="card"><h3>The tools</h3><p>Only you see the table. You do <b>exactly</b> what the card of the tool says, and no more.</p><p>If a tool does not exist, write <code>error: no such tool</code>. If a year is not in the table, write <code>error: no such year</code>. Do not help.</p></div>
+    <div class="card"><h3>The loop</h3><p>You carry the lines between the model and the tools. Read each line aloud, word for word, and count the steps.</p><p>After <b>eight steps</b> you stop, with or without an answer.</p></div>
+    <div class="card"><h3>The observer</h3><p>You write down every step: what the model asked for, what came back, and what the model could not know.</p><p>With three people, the loop is also the observer.</p></div>
+  </div>
+
+  <h3>The two tools</h3>
+  <p>Everybody may read these cards.</p>
+  <div class="cards">
+    <div class="card"><h3><code>list_speeches</code></h3><p>Input: a year.</p><p>Gives back all years in the table from this year on. Nothing else.</p></div>
+    <div class="card"><h3><code>count_war</code></h3><p>Input: a year.</p><p>Gives back how often the word “war” is said in the speech of that year. Nothing else.</p></div>
+  </div>
+  <details>
+    <summary>The table, only for the tools</summary>
+    <p>Six State of the Union speeches of American presidents, from our Week 4 data.</p>
+    <table>
+      <tr><th scope="col">Year</th><th scope="col">President</th><th scope="col">Words in the speech</th><th scope="col">“war”</th></tr>
+      <tr><td>1944</td><td>Franklin D. Roosevelt</td><td>3,755</td><td>50</td></tr>
+      <tr><td>1946</td><td>Harry S. Truman</td><td>27,699</td><td>201</td></tr>
+      <tr><td>1970</td><td>Richard Nixon</td><td>4,455</td><td>15</td></tr>
+      <tr><td>1982</td><td>Ronald Reagan</td><td>5,157</td><td>0</td></tr>
+      <tr><td>2002</td><td>George W. Bush</td><td>3,822</td><td>12</td></tr>
+      <tr><td>2024</td><td>Joseph R. Biden</td><td>7,909</td><td>8</td></tr>
+    </table>
+  </details>
+
+  <h2>2. Play <span class="time">· 10 minutes</span></h2>
+  <p>The loop reads the question to the model.</p>
+  <div class="box"><b>Which speech talks most about war?</b></div>
+  <p>Play until the model gives an answer or the loop stops it. An example of one step:</p>
+  <pre>model:  count_war 1800
+tools:  error: no such year</pre>
+  <p>Then open the table for everyone and talk.</p>
+  <ol class="steps">
+    <li>Is the answer right? What did the model take “most” to mean?</li>
+    <li>What is in the table that no tool gave back? Would the model have known that it was missing?</li>
+    <li>Did the model waste a step? What did it do after an error?</li>
+    <li>Write a card for a <b>third tool</b> that would have helped, with its input and what it gives back.</li>
+  </ol>
+
+  <h2>3. The same agent in Python <span class="time">· 7 minutes</span></h2>
+  <p>An agent is made of this week’s Python. Play first, because the program shows the table. Then step through it in Python Tutor and find each role.</p>
+  <table class="patterns">
+    <tr><td>The table</td><td>a dictionary</td></tr>
+    <tr><td>The tools</td><td>two functions, and a dictionary that finds a function by its name</td></tr>
+    <tr><td>The loop</td><td>a <code>for</code> loop with eight steps</td></tr>
+    <tr><td>Stop or go on</td><td>an <code>if</code></td></tr>
+    <tr><td>The model</td><td>a list of replies. We wrote them, so that you can see the whole run. In a real agent a language model writes each reply after it has read all messages so far.</td></tr>
+  </table>
+  <details>
+    <summary>The program, for after the game</summary>
+    <p class="noprint"><a class="try primary" href="https://pythontutor.com/visualize.html#code=%23%20The%20table%2C%20as%20a%20dictionary%3A%20year%20-%3E%20how%20often%20%22war%22%20is%20said%0Awar%20%3D%20%7B1944%3A%2050%2C%201946%3A%20201%2C%201970%3A%2015%2C%201982%3A%200%2C%202002%3A%2012%2C%202024%3A%208%7D%0A%0A%23%20Tool%201%3A%20all%20years%20in%20the%20table%20from%20this%20year%20on%0Adef%20list_speeches(year)%3A%0A%20%20%20%20return%20%5By%20for%20y%20in%20war%20if%20y%20%3E%3D%20year%5D%0A%0A%23%20Tool%202%3A%20how%20often%20the%20word%20%22war%22%20is%20said%20in%20one%20speech%0Adef%20count_war(year)%3A%0A%20%20%20%20return%20war%5Byear%5D%0A%0A%23%20The%20toolbox%3A%20a%20name%20-%3E%20the%20function%20that%20does%20the%20work%0Atools%20%3D%20%7B%22list_speeches%22%3A%20list_speeches%2C%20%22count_war%22%3A%20count_war%7D%0A%0A%23%20What%20the%20model%20says%20at%20each%20step.%20We%20wrote%20these%20replies.%0Areplies%20%3D%20%5B%5B%22list_speeches%22%2C%201900%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201944%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201946%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201970%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201982%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%202002%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%202024%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22answer%22%2C%20%22The%20speech%20of%201946%22%5D%5D%0A%0A%23%20All%20messages%20so%20far.%20It%20starts%20with%20the%20question.%0Amessages%20%3D%20%5B%22Which%20speech%20talks%20most%20about%20war%3F%22%5D%0A%0A%23%20The%20loop%0Afor%20step%20in%20range(8)%3A%0A%20%20%20%20name%2C%20value%20%3D%20replies%5Bstep%5D%0A%20%20%20%20if%20name%20%3D%3D%20%22answer%22%3A%0A%20%20%20%20%20%20%20%20print(%22Answer%3A%22%2C%20value)%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20result%20%3D%20tools%5Bname%5D(value)%0A%20%20%20%20%20%20%20%20messages.append(%5Bname%2C%20value%2C%20result%5D)%0A%20%20%20%20%20%20%20%20print(step%20%2B%201%2C%20name%2C%20value%2C%20%22-%3E%22%2C%20result)%0A&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" target="_blank" rel="noopener">Open in Python Tutor</a></p>
+    <pre class="spec" id="code"># The table, as a dictionary: year -&gt; how often "war" is said
+war = {1944: 50, 1946: 201, 1970: 15, 1982: 0, 2002: 12, 2024: 8}
+
+# Tool 1: all years in the table from this year on
+def list_speeches(year):
+    return [y for y in war if y &gt;= year]
+
+# Tool 2: how often the word "war" is said in one speech
+def count_war(year):
+    return war[year]
+
+# The toolbox: a name -&gt; the function that does the work
+tools = {"list_speeches": list_speeches, "count_war": count_war}
+
+# What the model says at each step. We wrote these replies.
+replies = [["list_speeches", 1900],
+           ["count_war", 1944],
+           ["count_war", 1946],
+           ["count_war", 1970],
+           ["count_war", 1982],
+           ["count_war", 2002],
+           ["count_war", 2024],
+           ["answer", "The speech of 1946"]]
+
+# All messages so far. It starts with the question.
+messages = ["Which speech talks most about war?"]
+
+# The loop
+for step in range(8):
+    name, value = replies[step]
+    if name == "answer":
+        print("Answer:", value)
+    else:
+        result = tools[name](value)
+        messages.append([name, value, result])
+        print(step + 1, name, value, "-&gt;", result)
+</pre>
+    <div class="copyrow noprint"><button type="button" data-copy="code">Copy the code</button><span role="status"></span></div>
+  </details>
+  <p>Try one change at a time.</p>
+  <ol class="steps">
+    <li>Make the model give its answer after three steps. Does anything in the program stop it from answering too early?</li>
+    <li>Change one <code>count_war</code> in <code>replies</code> to <code>count_peace</code>. What happens, and what did you do in the game?</li>
+    <li>Add your third tool as a function and put it into <code>tools</code>.</li>
+  </ol>
+
+  <h2>4. Together <span class="time">· 5 minutes</span></h2>
+  <ul>
+    <li>Who in your group made a decision that nobody had asked for?</li>
+    <li>You could follow every step. What would you know about the answer if you had only seen the last line?</li>
+    <li>When you <a href="build-an-app.html">build an app with UvA AI Chat</a>, who is the loop?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot or an agent.</p>
+  <table class="patterns">
+    <tr><td>We asked</td><td>What you told the agent to do, in one sentence.</td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
+    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> An agent knows only what its tools give back. If something is missing, it answers without it and does not tell you. So we read the steps and not only the answer.</div>
+
+  <p class="small"><a href="./">Week 1 workshop</a> &middot; <a href="../../ai-skills/">Working with AI agents: all exercises</a></p>
+</div>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent, s = b.nextElementSibling;
+    var no = function () { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { s.textContent = 'Copied.'; setTimeout(function () { s.textContent = ''; }, 2500); }, no);
+    else no();
+  });
+});
+</script>
+</body>
+</html>

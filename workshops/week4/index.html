@@ -30,8 +30,8 @@
 
 
   <h2 id="group">1. Group exercise: language models through their APIs</h2>
-  <p>Work in groups of three or four. Each group chooses <strong>one</strong> of the two notebooks. Both start with the same
-  part on APIs, which researchers use to talk to a language model with a program instead of the chat window.</p>
+  <p>Work in groups of three or four. Each group chooses <strong>one</strong> of the three notebooks. Options A and B start with the same
+  part on APIs, which researchers use to talk to a language model with a program instead of the chat window. Option C gives a model tools and makes it an agent.</p>
   <ul>
     <li>Everyone runs the notebook on their own laptop, but you work through it <strong>together</strong>.</li>
     <li>Stop at the <strong>Discuss</strong> boxes and talk before you go on.</li>
@@ -66,15 +66,31 @@
     <tr><td>Reflection</td><td>three short answers</td></tr>
   </table></div>
 
+  <h3 id="agent">Option C, Agent: Who spoke more of war?</h3>
+  <p>An agent compares the speeches of two American presidents. It has two tools, and one of them is not quite right. You read
+  its steps, find the mistake, repair the tool and see whether the answer changes.</p>
+  <div class="nbrow noprint"><a class="try primary" href="https://colab.research.google.com/github/goto4711/cda-teaching-tools/blob/main/notebooks/week4/Week4_Agent.ipynb" target="_blank" rel="noopener">Open in Colab</a><span class="muted"><code>Week4_Agent.ipynb</code></span></div>
+  <div class="tablewrap"><table>
+    <tr><th>Part</th><th>What you do</th></tr>
+    <tr><td>1. By hand first</td><td>guess the answer, and say how you would find out</td></tr>
+    <tr><td>2. The agent and its tools</td><td>run an agent with two tools and read its answer</td></tr>
+    <tr><td>3. Follow it</td><td>read what a tool really found, and find the mistake</td></tr>
+    <tr><td>4. Repair the tool</td><td>change one line and ask again</td></tr>
+    <tr><td>5. Read the passages</td><td>compare the number with what the presidents say</td></tr>
+    <tr><td>6. A missing tool</td><td>give the agent what it did not know that it needed</td></tr>
+    <tr><td>7. A real model (optional)</td><td>let Gemini choose the steps, with a free key</td></tr>
+    <tr><td>Reflection</td><td>three lines</td></tr>
+  </table></div>
+
   <h3>For your group project: the toolkit and a template</h3>
-  <p>Both notebooks use <code>llm_tools.py</code>, a small toolkit for research with language models. It lets you ask a model, collect many
+  <p>Options A and B use <code>llm_tools.py</code>, a small toolkit for research with language models. It lets you ask a model, collect many
   answers with their details in a CSV file, let a model code texts, check the coding by hand and compare. The template runs this
   workflow on your own prompts. Without a key it uses the data of option A, so you can try it first.
   To look things up later: <a href="llm-tools.html">How to: research with language models</a>.</p>
   <div class="nbrow noprint"><a class="try" href="https://colab.research.google.com/github/goto4711/cda-teaching-tools/blob/main/notebooks/templates/LLM_Project_Template.ipynb" target="_blank" rel="noopener">Open the template in Colab</a><span class="muted"><code>LLM_Project_Template.ipynb</code></span></div>
 
   <h3>An API key (optional, one per group is enough)</h3>
-  <p>Both notebooks work without a key, using answers we collected beforehand. With a free key you send the requests yourself.</p>
+  <p>All three notebooks work without a key. Options A and B then use answers we collected beforehand, and option C uses replies that we wrote. With a free key you send the requests yourself.</p>
   <ol class="steps">
     <li>Go to <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> &rarr; <em>Get API key</em> &rarr; <em>Create API key</em>.</li>
     <li>In Colab, click the <strong>key symbol</strong> on the left &rarr; <em>Add new secret</em>.</li>
