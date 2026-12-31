@@ -41,8 +41,8 @@
 
   <h2>1. Take a role <span class="time">· 3 minutes</span></h2>
   <div class="cards">
-    <div class="card"><h3>The model</h3><p>You get the question. You <b>never see the table</b>, and nobody tells you what is in it.</p><p>At each step you write one line, either</p><ul><li>the name of a tool and one input, or</li><li><code>answer</code> and your final answer.</li></ul></div>
-    <div class="card"><h3>The tools</h3><p>Only you see the table. You do <b>exactly</b> what the card of the tool says, and no more.</p><p>If a tool does not exist, write <code>error: no such tool</code>. If a year is not in the table, write <code>error: no such year</code>. Do not help.</p></div>
+    <div class="card"><h3>The model</h3><p>You get the question. You <b>never see the table</b>, so close this page once you have read the cards.</p><p>At each step you write one line, either</p><ul><li>the name of a tool and one input, or</li><li><code>answer</code> and your final answer.</li></ul><p>After an error you may try something else. It counts as a step.</p></div>
+    <div class="card"><h3>The tools</h3><p>One person plays both tools. Only you see the table. You do <b>exactly</b> what the card of the tool says, and no more.</p><p>If a tool does not exist, write <code>error: no such tool</code>. If a year is not in the table, write <code>error: no such year</code>. Do not help.</p></div>
     <div class="card"><h3>The loop</h3><p>You carry the lines between the model and the tools. Read each line aloud, word for word, and count the steps.</p><p>After <b>eight steps</b> you stop, with or without an answer.</p></div>
     <div class="card"><h3>The observer</h3><p>You write down every step: what the model asked for, what came back, and what the model could not know.</p><p>With three people, the loop is also the observer.</p></div>
   </div>
@@ -87,18 +87,22 @@ tools:  error: no such year</pre>
     <tr><td>The table</td><td>a dictionary</td></tr>
     <tr><td>The tools</td><td>two functions, and a dictionary that finds a function by its name</td></tr>
     <tr><td>The loop</td><td>a <code>for</code> loop with eight steps</td></tr>
-    <tr><td>Stop or go on</td><td>an <code>if</code></td></tr>
+    <tr><td>Stop or go on</td><td>an <code>if</code>, and <code>break</code> to leave the loop early</td></tr>
     <tr><td>The model</td><td>a list of replies. We wrote them, so that you can see the whole run. In a real agent a language model writes each reply after it has read all messages so far.</td></tr>
   </table>
   <details>
     <summary>The program, for after the game</summary>
-    <p class="noprint"><a class="try primary" href="https://pythontutor.com/visualize.html#code=%23%20The%20table%2C%20as%20a%20dictionary%3A%20year%20-%3E%20how%20often%20%22war%22%20is%20said%0Awar%20%3D%20%7B1944%3A%2050%2C%201946%3A%20201%2C%201970%3A%2015%2C%201982%3A%200%2C%202002%3A%2012%2C%202024%3A%208%7D%0A%0A%23%20Tool%201%3A%20all%20years%20in%20the%20table%20from%20this%20year%20on%0Adef%20list_speeches(year)%3A%0A%20%20%20%20return%20%5By%20for%20y%20in%20war%20if%20y%20%3E%3D%20year%5D%0A%0A%23%20Tool%202%3A%20how%20often%20the%20word%20%22war%22%20is%20said%20in%20one%20speech%0Adef%20count_war(year)%3A%0A%20%20%20%20return%20war%5Byear%5D%0A%0A%23%20The%20toolbox%3A%20a%20name%20-%3E%20the%20function%20that%20does%20the%20work%0Atools%20%3D%20%7B%22list_speeches%22%3A%20list_speeches%2C%20%22count_war%22%3A%20count_war%7D%0A%0A%23%20What%20the%20model%20says%20at%20each%20step.%20We%20wrote%20these%20replies.%0Areplies%20%3D%20%5B%5B%22list_speeches%22%2C%201900%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201944%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201946%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201970%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201982%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%202002%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%202024%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22answer%22%2C%20%22The%20speech%20of%201946%22%5D%5D%0A%0A%23%20All%20messages%20so%20far.%20It%20starts%20with%20the%20question.%0Amessages%20%3D%20%5B%22Which%20speech%20talks%20most%20about%20war%3F%22%5D%0A%0A%23%20The%20loop%0Afor%20step%20in%20range(8)%3A%0A%20%20%20%20name%2C%20value%20%3D%20replies%5Bstep%5D%0A%20%20%20%20if%20name%20%3D%3D%20%22answer%22%3A%0A%20%20%20%20%20%20%20%20print(%22Answer%3A%22%2C%20value)%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20result%20%3D%20tools%5Bname%5D(value)%0A%20%20%20%20%20%20%20%20messages.append(%5Bname%2C%20value%2C%20result%5D)%0A%20%20%20%20%20%20%20%20print(step%20%2B%201%2C%20name%2C%20value%2C%20%22-%3E%22%2C%20result)%0A&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" target="_blank" rel="noopener">Open in Python Tutor</a></p>
+    <p class="noprint"><a class="try primary" href="https://pythontutor.com/visualize.html#code=%23%20The%20table%2C%20as%20a%20dictionary%3A%20year%20-%3E%20how%20often%20%22war%22%20is%20said%0Awar%20%3D%20%7B1944%3A%2050%2C%201946%3A%20201%2C%201970%3A%2015%2C%201982%3A%200%2C%202002%3A%2012%2C%202024%3A%208%7D%0A%0A%23%20Tool%201%3A%20all%20years%20in%20the%20table%20from%20this%20year%20on%0Adef%20list_speeches(year)%3A%0A%20%20%20%20found%20%3D%20%5B%5D%0A%20%20%20%20for%20y%20in%20war%3A%0A%20%20%20%20%20%20%20%20if%20y%20%3E%3D%20year%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20found.append(y)%0A%20%20%20%20return%20found%0A%0A%23%20Tool%202%3A%20how%20often%20the%20word%20%22war%22%20is%20said%20in%20one%20speech%0Adef%20count_war(year)%3A%0A%20%20%20%20return%20war%5Byear%5D%0A%0A%23%20The%20toolbox%3A%20a%20name%20-%3E%20the%20function%20that%20does%20the%20work%0Atools%20%3D%20%7B%22list_speeches%22%3A%20list_speeches%2C%20%22count_war%22%3A%20count_war%7D%0A%0A%23%20What%20the%20model%20says%20at%20each%20step.%20We%20wrote%20these%20replies.%0Areplies%20%3D%20%5B%5B%22list_speeches%22%2C%201900%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201944%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201946%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201970%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%201982%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%202002%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22count_war%22%2C%202024%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%5B%22answer%22%2C%20%22The%20speech%20of%201946%22%5D%5D%0A%0A%23%20All%20messages%20so%20far.%20It%20starts%20with%20the%20question.%0Amessages%20%3D%20%5B%22Which%20speech%20talks%20most%20about%20war%3F%22%5D%0A%0A%23%20The%20loop%0Afor%20step%20in%20range(8)%3A%0A%20%20%20%20name%20%3D%20replies%5Bstep%5D%5B0%5D%0A%20%20%20%20value%20%3D%20replies%5Bstep%5D%5B1%5D%0A%20%20%20%20if%20name%20%3D%3D%20%22answer%22%3A%0A%20%20%20%20%20%20%20%20print(%22Answer%3A%22%2C%20value)%0A%20%20%20%20%20%20%20%20break%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20leave%20the%20loop%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20result%20%3D%20tools%5Bname%5D(value)%0A%20%20%20%20%20%20%20%20messages.append(%5Bname%2C%20value%2C%20result%5D)%0A%20%20%20%20%20%20%20%20print(step%20%2B%201%2C%20name%2C%20value%2C%20%22-%3E%22%2C%20result)%0A&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" target="_blank" rel="noopener">Open in Python Tutor</a></p>
     <pre class="spec" id="code"># The table, as a dictionary: year -&gt; how often "war" is said
 war = {1944: 50, 1946: 201, 1970: 15, 1982: 0, 2002: 12, 2024: 8}
 
 # Tool 1: all years in the table from this year on
 def list_speeches(year):
-    return [y for y in war if y &gt;= year]
+    found = []
+    for y in war:
+        if y &gt;= year:
+            found.append(y)
+    return found
 
 # Tool 2: how often the word "war" is said in one speech
 def count_war(year):
@@ -122,9 +126,11 @@ messages = ["Which speech talks most about war?"]
 
 # The loop
 for step in range(8):
-    name, value = replies[step]
+    name = replies[step][0]
+    value = replies[step][1]
     if name == "answer":
         print("Answer:", value)
+        break                         # leave the loop
     else:
         result = tools[name](value)
         messages.append([name, value, result])
@@ -135,7 +141,7 @@ for step in range(8):
   <p>Try one change at a time.</p>
   <ol class="steps">
     <li>Make the model give its answer after three steps. Does anything in the program stop it from answering too early?</li>
-    <li>Change one <code>count_war</code> in <code>replies</code> to <code>count_peace</code>. What happens, and what did you do in the game?</li>
+    <li>Change one <code>count_war</code> in <code>replies</code> to <code>count_peace</code>. What happens, and what did the tools do in the game?</li>
     <li>Add your third tool as a function and put it into <code>tools</code>.</li>
   </ol>
 

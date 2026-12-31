@@ -41,7 +41,7 @@
   <p>A data sheet is a list of claims. Read the <a href="./#datasheet">data sheet</a> again and choose <b>three sentences</b> that the file itself could prove wrong. Write down how you would test each one. Keep your list, and do not show it to the agent.</p>
 
   <h2>2. Write the brief <span class="time">· 5 minutes</span></h2>
-  <p>An agent takes many steps on its own, so it needs more than a question. Fill in the four parts.</p>
+  <p>An agent takes many steps on its own, so it needs more than a question. We wrote the task. Change it if you like, and write the other three parts yourselves.</p>
   <label for="task">Task. What should it find out?</label>
   <textarea id="task" rows="2">Find out whether this file can show which donors will keep giving.</textarea>
   <label for="done">Done. How does it know that it has finished?</label>
@@ -52,7 +52,7 @@
   <textarea id="ask" rows="2" placeholder="Stop and ask us if the data and the data sheet do not agree."></textarea>
   <pre class="spec" id="brief"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="brief">Copy the brief</button><span role="status"></span></div>
-  <p class="small">The last lines of the brief hold the data sheet. The examples in grey are only examples and are not copied.</p>
+  <p class="small">The last lines of the brief hold the data sheet. The examples in grey are not copied, so a part that you leave empty is missing from the brief.</p>
 
   <h2>3. Let it work, and follow it <span class="time">· 8 minutes</span></h2>
   <ol class="steps">
@@ -66,7 +66,9 @@
         <tr><td>3</td><td>&nbsp;</td><td></td></tr>
       </table></div></li>
     <li>Now take out your three sentences. Which did the agent <b>test</b>, which did it <b>believe</b>, and which did it <b>not mention</b>?</li>
+    <li>Did it say anything about the people in the file, or only about the numbers?</li>
     <li>Test one of the sentences that it believed, in a cell of your own. You can ask Gemini for the code, but say exactly what it should count.</li>
+    <li>Take one claim from its answer and the numbers that it gives for it. Are the numbers large enough to show this?</li>
     <li>Did it keep to your limits, and did it stop when you wanted it to?</li>
   </ol>
   <details>
